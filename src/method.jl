@@ -324,6 +324,11 @@ function SolverCore.solve!(
   verbose::Integer = 0,
   kwargs...,
 ) where {T, V}
+  if has_inequalities(nlp)
+    error(
+      "PercivalSolver only supports equality constraints. Use percival(nlp) or a SlackModel for inequality constraints",
+    )
+  end
   SolverCore.reset!(stats)
   @lencheck nlp.meta.nvar x
   x = solver.x .= x

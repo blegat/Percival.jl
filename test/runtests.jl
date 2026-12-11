@@ -17,6 +17,12 @@ function test()
     nlp,
   )
 
+  nlp = ADNLPModel(x -> sum(x .^ 2), ones(2), x -> [x[1] + x[2]], [1.0], [Inf])
+  @test_throws ErrorException(
+    "PercivalSolver only supports equality constraints. Use percival(nlp) or a SlackModel for inequality constraints",
+  ) solve!(PercivalSolver(nlp), nlp)
+  @test percival(nlp).solution ≈ [0.5, 0.5] atol = 1e-6
+
   lbfgs_mem = 4
   @testset "Unconstrained tests" begin
     unconstrained_nlp(percival)
